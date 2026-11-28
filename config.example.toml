@@ -1,0 +1,29 @@
+# idle-daemon configuration
+# Copy to ~/.config/idle-daemon/config.toml.
+#
+# Every command runs with `sh -c`. Commands for one timeout run one at a
+# time, in order, so a resume command never starts before its idle command
+# has finished.
+
+# Run before the system suspends or hibernates. Sleep waits for it to exit
+# (up to logind's InhibitDelayMaxSec, 5 seconds by default), so a locker
+# should return once the screen is locked.
+#before-sleep = "pgrep -x screenlock >/dev/null || screenlock -d"
+
+# Run after the system wakes up.
+#after-resume = ""
+
+# Run on `loginctl lock-session` / `loginctl unlock-session`.
+#lock = ""
+#unlock = ""
+
+# Any number of timeouts. `idle` runs after `seconds` without input,
+# `resume` on the next input. Either may be left out.
+[[timeout]]
+seconds = 300
+idle = "notify-send 'Idle for 5 minutes'"
+resume = "notify-send 'Welcome back'"
+
+#[[timeout]]
+#seconds = 600
+#idle = "systemctl suspend"
