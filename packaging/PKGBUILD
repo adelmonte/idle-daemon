@@ -8,32 +8,32 @@ url='https://github.com/adelmonte/idle-daemon'
 license=('GPL-3.0-or-later')
 depends=('glibc' 'gcc-libs')
 optdepends=('elogind: before-sleep, after-resume, lock and unlock hooks (or systemd-logind)')
-makedepends=('cargo')
-source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+makedepends=('cargo' 'git')
+source=("git+ssh://git@github.com/adelmonte/$pkgname.git#tag=v$pkgver")
 sha256sums=('SKIP')
 options=('!lto')
 
 prepare() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   cargo fetch --locked --target "$(rustc -vV | sed -n 's/host: //p')"
 }
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   export CARGO_TARGET_DIR=target
   cargo build --frozen --release
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   export RUSTUP_TOOLCHAIN=stable
   cargo test --frozen --release
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   install -Dm755 target/${CARGO_BUILD_TARGET:-.}/release/idle-daemon "$pkgdir/usr/bin/idle-daemon"
   install -Dm644 config.example.toml "$pkgdir/usr/share/doc/$pkgname/config.example.toml"
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
