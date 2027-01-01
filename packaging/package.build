@@ -1,8 +1,8 @@
 # Maintainer: adelmonte
 
 pkgname=idle-daemon
-pkgver=0.1.0
-pkgrel=3
+pkgver=0.1.1
+pkgrel=1
 pkgdesc='Idle manager for Wayland compositors (swayidle replacement)'
 arch=('x86_64')
 url='https://github.com/adelmonte/idle-daemon'
