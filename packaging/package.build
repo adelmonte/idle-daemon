@@ -11,7 +11,7 @@ depends=('glibc' 'libgcc')
 optdepends=('elogind: before-sleep, after-resume, lock and unlock hooks (or systemd-logind)')
 makedepends=('cargo')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('d7c6de8d8fe8c6ed9eaacd933fbd65ce8b98f4743af2cb70969064e96e440873')
+sha256sums=('fb2299831480f0949fba413759968b88a2be0421ac2efb83bef6408a9bba9032')
 options=('!lto')
 
 prepare() {
