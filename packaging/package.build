@@ -1,16 +1,17 @@
 # Maintainer: adelmonte
+
 pkgname=idle-daemon
 pkgver=0.1.0
-pkgrel=1
+pkgrel=3
 pkgdesc='Idle manager for Wayland compositors (swayidle replacement)'
 arch=('x86_64')
 url='https://github.com/adelmonte/idle-daemon'
 license=('GPL-3.0-or-later')
 depends=('glibc' 'libgcc')
 optdepends=('elogind: before-sleep, after-resume, lock and unlock hooks (or systemd-logind)')
-makedepends=('cargo' 'git')
-source=("git+ssh://git@github.com/adelmonte/$pkgname.git#tag=v$pkgver")
-sha256sums=('SKIP')
+makedepends=('cargo')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('d7c6de8d8fe8c6ed9eaacd933fbd65ce8b98f4743af2cb70969064e96e440873')
 options=('!lto')
 
 prepare() {
