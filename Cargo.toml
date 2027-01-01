@@ -9,6 +9,8 @@ wayland-client = "0.31"
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 calloop = { version = "0.14", features = ["signals"] }
 calloop-wayland-source = "0.4"
+# 1.7.0 keeps idle threads that wake every 500 ms (used by zbus)
+blocking = "=1.6.2"
 zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
 serde = { version = "1", features = ["derive"] }
 toml = { version = "1", default-features = false, features = ["parse", "serde"] }
